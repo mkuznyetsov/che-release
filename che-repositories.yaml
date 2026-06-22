@@ -1,0 +1,106 @@
+settings:
+  release_branch_format: MAJOR.MINOR.x
+  release_tag_format: MAJOR.MINOR.BUGFIX
+projects:
+  # phase 1
+  -
+    fullname: che-incubator/che-code
+    release:
+      - branch
+      - tag
+    artifacts:
+      - type: image
+        name: "quay.io/che-incubator/che-code"
+  -
+    fullname: che-incubator/jetbrains-ide-dev-server
+    release:
+      - branch
+      - tag
+    artifacts:
+      - type: image
+        name: "quay.io/che-incubator/che-idea-dev-server"
+  -
+    fullname: che-incubator/configbump
+    release:
+      - branch
+  -
+    fullname: eclipse-che/che-machine-exec
+    release:
+      - branch
+      - tag
+    artifacts:
+      - type: image
+        name: "quay.io/eclipse/che-machine-exec"
+  -
+    fullname: eclipse-che/che-server
+    release:
+      - branch
+      - tag
+    artifacts:
+      - type: image
+        name: "quay.io/eclipse/che-server"
+  - 
+    fullname: devfile/devworkspace-generator
+    release:
+      - branch
+      - tag
+    artifacts:
+      - type: npmjs
+      - name: "@eclipse-che/devworkspace-generator"
+  -
+    fullname: che-incubator/kubernetes-image-puller
+    release:
+      - branch
+  # phase 2
+  - 
+    fullname: eclipse/che-e2e
+    depends-on:
+      - name: "devfile/devworkspace-generator'
+      - description: "e2e uses dev-gen as npm dependency in package.json"
+    release:
+      - branch
+      - tag
+    artifacts:
+      - 
+        type: npmjs
+        name: "@eclipse-che/che-e2e"
+      -
+        type: image
+        name: quay.io/eclipse/che-e2e
+  - 
+    fullname: eclipse/che-dashboard
+    depends-on:
+      - name: "devfile/devworkspace-generator'
+      - description: "dashboard uses dev-gen as npm dependency in package.json"
+    release:
+      - branch
+      - tag
+    artifacts:
+      -
+        type: image
+        name: quay.io/eclipse/che-dashboard
+  - 
+    fullname: eclipse/che-plugin-registry
+    depends-on:
+      - name: "devfile/devworkspace-generator"
+      - description: "plugin registry depends on the built image of che-code for editor definitions"
+    release:
+      - branch
+      - tag
+    artifacts:
+      -
+        type: image
+        name: quay.io/eclipse/che-plugin-registry
+  # phase 3
+  - 
+    fullname: eclipse/che-operator
+    depends-on:
+      - name: "devfile/devworkspace-generator'
+      - description: "e2e uses dev-gen as npm dependency in package.json"
+    release:
+      - branch
+      - tag
+    artifacts:
+      -
+        type: image
+        name: quay.io/eclipse/che-e2e
